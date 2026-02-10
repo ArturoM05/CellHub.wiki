@@ -1,6 +1,6 @@
 
 # Modulo: Procesamiento de la orden de compra
-### Problema: 
+## Problema: 
 El proceso de compra mezclaba validaciones de stock, creación de órdenes y procesamiento de pagos directamente en la vista Django, generando alto acoplamiento y código difícil de mantener.
 
 ## Solución Arquitectonica:
