@@ -42,20 +42,21 @@ def procesar_compra(self, usuario, data):
 
 ``` python
 #services.py
-   def procesar_compra(self, usuario, data):
-        builder = OrdenBuilder()
+   class CompraService:
+    def __init__(self, procesador_pago):
+        self.procesador_pago = procesador_pago
 
+    def ejecutar_proceso_compra(self, usuario, producto, cantidad):
         orden = (
-            builder
-            .para_usuario(usuario)
-            .con_productos(data["productos"])
-            .con_direccion(data["direccion"])
+            OrdenBuilder()
+            .con_usuario(usuario)
+            .agregar_producto(producto, cantidad)
+            .calcular_total()
             .build()
         )
 
-        procesador_pago = PagoFactory.crear(data["metodo_pago"])
-        procesador_pago.pagar(orden.total)
+        self.procesador_pago.pagar(orden.total)
 
         orden.save()
-        return orden 
+        return orden
 ```
