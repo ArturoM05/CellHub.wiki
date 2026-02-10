@@ -1,15 +1,19 @@
 
-# Modulo: Procesamiento de La Orden de compra
-Problema: El proceso de compra mezclaba validaciones de stock, creación de órdenes y procesamiento de pagos directamente en la vista Django, generando alto acoplamiento y código difícil de mantener.
+# Modulo: Procesamiento de la orden de compra
+### Problema: 
+El proceso de compra mezclaba validaciones de stock, creación de órdenes y procesamiento de pagos directamente en la vista Django, generando alto acoplamiento y código difícil de mantener.
 
-Solución Arquitectonica:
-Service Layer: Se creó CheckoutService para orquestar el flujo completo de compra, separando la lógica de negocio de la capa de presentación.
+## Solución Arquitectonica:
+### Service Layer: 
+Se creó CheckoutService para orquestar el flujo completo de compra, separando la lógica de negocio de la capa de presentación.
 
-Factory: PagoFactory decide dinámicamente qué procesador de pago utilizar según el método seleccionado por el usuario.
+### Factory: 
+PagoFactory decide dinámicamente qué procesador de pago utilizar según el método seleccionado por el usuario.
 
-Builder: OrdenBuilder permite construir la orden paso a paso, validando stock y calculando el total antes de persistir el objeto.
+### Builder: 
+OrdenBuilder permite construir la orden paso a paso, validando stock y calculando el total antes de persistir el objeto.
 
-Snippet Clave:
+## Snippet Clave:
 
 ### Antes
 
