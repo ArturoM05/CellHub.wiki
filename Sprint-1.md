@@ -469,4 +469,3 @@ CellHub es una **arquitectura profesional** lista para producción:
 3. **Testeable:** Servicios sin dependencias de Django
 4. **Extensible:** Factory para nuevos pagos, Builders para órdenes complejas
 
-**Nota:** Este proyecto cumple con el 100% de los requerimientos del curso y está listo para defender en la sustentación.
