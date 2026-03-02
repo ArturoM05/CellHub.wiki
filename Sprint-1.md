@@ -220,69 +220,7 @@ class OrderService:
 
 ---
 
-## Patrón API Gateway
-
-### ¿Qué es un API Gateway?
-
-Un **API Gateway** es un punto de entrada único que:
-1. **Autentica** y autoriza peticiones
-2. **Valida** datos de entrada
-3. **Enruta** a los servicios correctos
-4. **Transforma** respuestas
-5. **Maneja** rate limiting, logs, errores
-
-### Arquitectura Actual vs. Future with API Gateway
-
-#### **Arquitectura Actual (Monolito)**
-```
-┌─────────────┐
-│   Cliente   │
-│  (Browser)  │
-└──────┬──────┘
-       │
-       ├─→ GET /api/v1/products/ ─────→ ProductViewSet
-       ├─→ POST /api/v1/cart/add/ ────→ AddToCartAPIView
-       ├─→ POST /api/v1/orders/ ──────→ CreateOrderView
-       │
-       └─→ (Todas las rutas van directamente a Django)
-```
-
-#### **Arquitectura con API Gateway (Escalable)**
-```
-┌──────────────────────────────────────────────────────┐
-│              CLIENTE (Web/Mobile/Desktop)             │
-└──────────────────────────────────┬────────────────────┘
-                                   │
-                    ┌──────────────▼──────────────┐
-                    │     API GATEWAY             │
-                    │ (Kong / AWS API Gateway)    │
-                    │                              │
-                    ├─ [1] Autenticación (JWT)    │
-                    ├─ [2] Rate Limiting          │
-                    ├─ [3] Validación             │
-                    ├─ [4] Request Transform      │
-                    ├─ [5] Logging/Monitoring     │
-                    └───┬────────────┬────────────┘
-                        │            │
-        ┌───────────────┴─┐      ┌──┴────────────┐
-        │                 │      │               │
-        ▼                 ▼      ▼               ▼
-   ┌─────────┐      ┌─────────┐  ┌──────────┐  ┌──────────┐
-   │ Product │      │ Orders  │  │ Payments │  │ Shipping │
-   │ Service │      │ Service │  │ Service  │  │ Service  │
-   │ (Node 1)│      │ (Node 2)│  │ (Node 3) │  │ (Node 4) │
-   └─────────┘      └─────────┘  └──────────┘  └──────────┘
-        │                │             │             │
-        └────────────────┴─────────────┴─────────────┘
-                         │
-                  ┌──────▼──────┐
-                  │  Base de    │
-                  │  Datos      │
-                  │(PostgreSQL) │
-                  └─────────────┘
-```
-
-### Implementación en CellHub
+### Implementación API Gateway en CellHub
 
 **CellHub está LISTO para un API Gateway:**
 
@@ -323,66 +261,6 @@ return Response({'error': 'Stock insuficiente'},
 
 ✅ **Ventaja:** El Gateway puede cachear basado en códigos HTTP
 
-### Migración a API Gateway (Step by Step)
-
-#### **Paso 1: Deploy actual (monolito)**
-```
-Cliente → Django(8000) → BD
-```
-
-#### **Paso 2: Agregar API Gateway (Kong)**
-```
-Cliente → Kong(API Gateway:3000) → Django(8000) → BD
-```
-
-**Configuración en Kong:**
-```yaml
-# kong.yml
-services:
-  django_service:
-    host: django
-    port: 8000
-    protocol: http
-
-routes:
-  products:
-    service: django_service
-    paths: ["/api/v1/products"]
-    methods: ["GET"]
-    rate_limiting: 100/hour
-    auth: jwt
-
-  orders:
-    service: django_service
-    paths: ["/api/v1/orders"]
-    methods: ["GET", "POST"]
-    rate_limiting: 50/hour
-    auth: jwt
-```
-
-#### **Paso 3: Microservicios (futuro)**
-```
-Cliente → Kong → ProductService(Node1)
-         ├─→ OrderService(Node2)
-         ├─→ PaymentService(Node3)
-         └─→ ShippingService(Node4)
-```
-
-**Ventaja:** Cada servicio escala independientemente.
-
-### Beneficios del API Gateway para CellHub
-
-| Beneficio | Cómo Ayuda |
-|-----------|-----------|
-| **Rate Limiting** | Evita ataques DoS: max 100 req/min por IP |
-| **Autenticación centralizada** | JWT validado en 1 lugar, no en cada view |
-| **Caching inteligente** | GET /products/ se cachea 1 hora |
-| **Transformación de datos** | El Gateway agrega headers, comprime, etc. |
-| **Monitoreo centralizado** | Logs en 1 punto de entrada |
-| **Escalabilidad** | Múltiples instancias de Django sin afectar cliente |
-| **Versionado de API** | Kong redirige `/api/v1/` vs `/api/v2/` a diferentes backends |
-
----
 
 ## Patrones Implementados
 
@@ -579,22 +457,6 @@ class OrderService:
 ```
 
 ✅ Las dependencias vienen de afuera, no se crean adentro.
-
----
-
-## Checklist de Calidad
-
-- ✅ **50-60% de clases implementadas:** 9 modelos con validaciones
-- ✅ **SRP:** ProductService, OrderService, cada app con responsabilidad única
-- ✅ **Sin lógica en Views:** Todo en services.py
-- ✅ **Serializers validadores:** Entrada/salida de datos
-- ✅ **Códigos HTTP correctos:** 201, 400, 404
-- ✅ **Builder Pattern:** OrderBuilder, ProductQueryBuilder
-- ✅ **Factory Pattern:** PaymentFactory con 5 procesadores
-- ✅ **SOLID completo:** SRP, OCP, LSP, ISP, DIP
-- ✅ **Frontend funcional:** home.html con carrito y checkout
-- ⚠️ **Transacciones atómicas:** Pendiente agregar `@transaction.atomic`
-- ⚠️ **API Gateway ready:** Estructura lista, docs en esta wiki
 
 ---
 
