@@ -6,9 +6,9 @@
 
 Integrante | GitHub
 -- | --
-Samuel Daza Carvajal | —
+Samuel Daza Carvajal | @sdazac
 Arturo Murgueytio | @ArturoM05
-Esteban Salazar Orozco | —
+Esteban Salazar Orozco | @Salazarrrrr
 
 
 <hr>
@@ -62,9 +62,9 @@ curl http://3.94.94.27/api/v1/ally/info/
 
 | Integrante | GitHub |
 |-----------|--------|
-| Samuel Daza Carvajal | — |
+| Samuel Daza Carvajal | [[@sdazac](https://github.com/sdazac)](https://github.com/sdazac)  |
 | Arturo Murgueytio | [[@ArturoM05](https://github.com/ArturoM05)](https://github.com/ArturoM05) |
-| Esteban Salazar Orozco | — |
+| Esteban Salazar Orozco | [[@Salazarrrrr](https://github.com/Salazarrrrr)](https://github.com/Salazarrrrr) |
 
 ---
 
@@ -144,7 +144,7 @@ Nginx bifurca el tráfico entre el monolito Django (`/api/v1/`) y el microservic
 | Parámetro | Valor |
 |-----------|-------|
 | IP elástica | `3.94.94.27` |
-| AMI | Ubuntu Server 24.04 LTS |
+| AMI | Ubuntu Server 24.04 LTS |https://github.com/ArturoM05/CellHub/wiki/_new
 | Tipo de instancia | t3.small (2 vCPU, 2 GB RAM) |
 | Almacenamiento | 8 GiB gp3 |
 | Región | us-east-1 |
