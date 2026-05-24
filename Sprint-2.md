@@ -58,13 +58,14 @@ curl http://3.94.94.27/api/v1/ally/info/
 </html># CellHub — Wiki Entrega 2
 
 **Universidad EAFIT**
+
 **Tópicos Especiales en Ingeniería de Software**
 
 | Integrante | GitHub |
 |-----------|--------|
-| Samuel Daza Carvajal | [[@sdazac](https://github.com/sdazac)](https://github.com/sdazac)  |
-| Arturo Murgueytio | [[@ArturoM05](https://github.com/ArturoM05)](https://github.com/ArturoM05) |
-| Esteban Salazar Orozco | [[@Salazarrrrr](https://github.com/Salazarrrrr)](https://github.com/Salazarrrrr) |
+| Samuel Daza Carvajal | [[@sdazac](https://github.com/sdazac)]  (https://github.com/sdazac)  |
+| Arturo Murgueytio | [[@ArturoM05](https://github.com/ArturoM05)]  (https://github.com/ArturoM05) |
+| Esteban Salazar Orozco | [[@Salazarrrrr](https://github.com/Salazarrrrr)]  (https://github.com/Salazarrrrr) |
 
 ---
 
