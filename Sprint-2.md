@@ -1,6 +1,7 @@
 # CellHub — Wiki Entrega 2
  
 **Universidad EAFIT**
+
 **Tópicos Especiales en Ingeniería de Software**
 
 | Integrante | GitHub |
