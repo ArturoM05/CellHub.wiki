@@ -55,7 +55,9 @@ curl http://3.94.94.27/api/v1/ally/info/
 <strong>Repositorio:</strong> https://github.com/ArturoM05/CellHub
 <strong>IP de producción:</strong> http://3.94.94.27</p></body></html><!--EndFragment-->
 </body>
-</html># CellHub — Wiki Entrega 2
+</html>
+
+# CellHub — Wiki Entrega 2
 
 **Universidad EAFIT**
 
