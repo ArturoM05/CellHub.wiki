@@ -54,8 +54,8 @@ La Entrega 2 evoluciona la arquitectura monolítica hacia un ecosistema híbrido
  
 ### Diagrama de arquitectura
  
-<!-- INSERTAR IMAGEN DEL DIAGRAMA AQUÍ -->
-> 📌 *Diagrama de arquitectura con topología AWS, servicios Docker y flujo de tráfico Nginx.*
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/9aaf1aac-69c9-40ce-ba26-265142dde8cf" />
+
  
 ### Descripción del flujo
  
